@@ -8,8 +8,8 @@ public class ChekingAccount extends Account {
         super();
     }
 
-    public ChekingAccount(Integer number, Holder holder, Double balance, Double withdrawLimit) {
-        super(number, holder, balance);
+    public ChekingAccount(Holder holder, Integer number, Double balance, String password, Double withdrawLimit) {
+        super(holder, number, password, balance);
         this.withdrawLimit = withdrawLimit;
     }
 

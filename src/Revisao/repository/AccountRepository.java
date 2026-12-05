@@ -21,7 +21,6 @@ public class AccountRepository {
     }
 
     public void remove(Account account) {
-        // Implement the logic to remove the account from a database or any storage
         accounts.remove(account);
     }
 
