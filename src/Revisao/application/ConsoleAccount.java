@@ -20,8 +20,9 @@ public class ConsoleAccount {
     }
 
     public void start(){
-        System.out.println("*** Welcome Console Account ***");
-        System.out.println("===============================");
+        System.out.println("===================================================");
+        System.out.println("************* Welcome Console Account *************");
+        System.out.println("===================================================\n");
 
         while(true){
             try {
@@ -49,7 +50,7 @@ public class ConsoleAccount {
 
     //Menu of login user
     public Boolean showMainHolder() throws ParseException {
-        System.out.println("=== Holder Login Area ===");
+        System.out.println("===== Holder Login Area =====");
 
         System.out.println("1. Create a new holder");
         System.out.println("2. Exit");
@@ -75,19 +76,13 @@ public class ConsoleAccount {
 
     //Menu of create holder
     public void createHolder() throws ParseException {
-        System.out.println("\n\n");
-
+        System.out.println("\n========= Create a New Holder =========");
+        
         while(true){
             try{
-                System.out.println("=== Create a New Holder ===");
-                
                 System.out.print("Enter name: ");
                 String name = sc.nextLine();
-
-                if(holderValidator.validateName(name)){
-                    System.out.println("Invalid name. Please try again.");
-                    continue;
-                }
+                holderValidator.validateName(name);
 
                 System.out.print("Enter CPF (11 digits): ");
                 String cpf = sc.nextLine();
@@ -106,7 +101,7 @@ public class ConsoleAccount {
                 holderValidator.validateAddress(address);
 
                 holderService.registerHolder(name, cpf, email, phone, address);
-                System.out.println("Holder created successfully.");
+                System.out.println("\nHolder created successfully.\n");
                 break;
             }
 
