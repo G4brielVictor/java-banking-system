@@ -1,0 +1,4 @@
+/bin/
+*.class
+/chiron/
+/.chiron-context.md
