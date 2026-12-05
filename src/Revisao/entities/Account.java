@@ -8,15 +8,17 @@ public class Account {
     private Holder holder;
     private Integer number;
     private Double balance;
+    private String password;
     
     private final List<Transaction> transactions = new ArrayList<>();
 
     public Account() {
     }
 
-    public Account(Integer number, Holder holder, Double balance) {
-        this.number = number;
+    public Account(Holder holder, Integer number, String password, Double balance) {
         this.holder = holder;
+        this.number = number;
+        this.password = password;
         this.balance = balance;
     }
 
