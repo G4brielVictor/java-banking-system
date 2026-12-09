@@ -1,0 +1,10 @@
+[33maa039c1[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeat/abertura-conta-console[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mstatus[m[33m, [m[1;32mmain[m[33m)[m HEAD@{0}: checkout: moving from main to feat/abertura-conta-console
+[33maa039c1[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeat/abertura-conta-console[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mstatus[m[33m, [m[1;32mmain[m[33m)[m HEAD@{1}: checkout: moving from feat/abertura-conta-console to main
+[33maa039c1[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeat/abertura-conta-console[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mstatus[m[33m, [m[1;32mmain[m[33m)[m HEAD@{2}: checkout: moving from main to feat/abertura-conta-console
+[33maa039c1[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeat/abertura-conta-console[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mstatus[m[33m, [m[1;32mmain[m[33m)[m HEAD@{3}: commit: Mantém o plano de estudo apenas local
+[33mfa844ab[m HEAD@{4}: commit: atualiza regras do gitignore
+[33m322cc83[m HEAD@{5}: pull: Fast-forward
+[33m1e0cd7c[m HEAD@{6}: checkout: moving from feat/abertura-conta to main
+[33m0b05c44[m[33m ([m[1;31morigin/feat/abertura-conta[m[33m, [m[1;32mfeat/abertura-conta[m[33m)[m HEAD@{7}: commit: feat: Implementado a abertura e consulta de contas
+[33m1e0cd7c[m HEAD@{8}: checkout: moving from fix/cadastro-titular to feat/abertura-conta
+[33me25ccee[m[33m ([m[1;31morigin/fix/cadastro-titular[m[33m, [m[1;32mfix/cadastro-titular[m[33m)[m HEAD@{9}: checkout: moving from main to fix/cadastro-titular

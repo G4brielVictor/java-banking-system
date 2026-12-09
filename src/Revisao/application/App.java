@@ -1,17 +1,22 @@
 package Revisao.application;
 
-import Revisao.repository.HolderRepository;
-import Revisao.service.HolderService;
-import Revisao.util.validation.HolderValidator;
+import Revisao.repository.*;
+import Revisao.service.*;
+import Revisao.util.validation.*;
 
 public class App {
     public static void main(String[] args) throws Exception {
         HolderValidator holderValidator = new HolderValidator();
         HolderRepository holderRepository = new HolderRepository();
+        AccountRepository accountRepository = new AccountRepository();
+        AccountValidator accountValidator = new AccountValidator();
 
         HolderService holderService = new HolderService(holderRepository, holderValidator);
-        ConsoleAccount consoleAccount = new ConsoleAccount(holderService, holderValidator);
+        AccountService accountService = new AccountService(accountRepository, accountValidator);
+
+        ConsoleAccount consoleAccount = new ConsoleAccount(holderService, accountService, holderValidator);
         
         consoleAccount.start(); 
     }
 }
+ 

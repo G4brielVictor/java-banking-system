@@ -1,6 +1,6 @@
 package Revisao.application;
 
-import Revisao.service.HolderService;
+import Revisao.service.*;
 import Revisao.util.validation.HolderValidator;
 import Revisao.entities.Holder;
 
@@ -10,11 +10,13 @@ import java.util.Scanner;
 public class ConsoleAccount {
     private final Scanner sc;
     private final HolderService holderService;
+    private final AccountService accountService;
     private HolderValidator holderValidator;
     private Holder loggedHolder;
 
-    public ConsoleAccount(HolderService holderService, HolderValidator holderValidator) {
+    public ConsoleAccount(HolderService holderService, AccountService accountService, HolderValidator holderValidator) {
         this.holderService = holderService;
+        this.accountService = accountService;   
         this.holderValidator = holderValidator;
         sc = new Scanner(System.in);
     }
@@ -32,14 +34,14 @@ public class ConsoleAccount {
                         break;
                     }
                 }
-                /*else {
+                else {
                     boolean running = showHolderMenu();
                     if(!running){
-                        this.loggedHolder = null;
+                        loggedHolder = null;
                         System.out.println("Logged out successfully.");
                     
                     }
-                 }*/
+                 }
             }
             catch (Exception e){
                 System.out.println("Error: " + e.getMessage());
@@ -47,13 +49,22 @@ public class ConsoleAccount {
         }
 
     }
+    
+    //Menu do cliente
+    public Boolean showHolderMenu() {
+        
+    }
 
     //Menu of login user
     public Boolean showMainHolder() throws ParseException {
+        if(loggedHolder != null) {
+            return true;
+        }
         System.out.println("===== Holder Login Area =====");
 
         System.out.println("1. Create a new holder");
-        System.out.println("2. Exit");
+        System.out.println("2. Login as an existing holder");
+        System.out.println("0. Exit");
 
         System.out.print("Enter your choice: ");
         int choice = sc.nextInt();
@@ -64,6 +75,9 @@ public class ConsoleAccount {
                 createHolder();
                 break;
             case 2:
+                loginHolder();
+                break;
+            case 0:
                 System.out.println("Exiting the application. Goodbye!");
                 return false;
             default:
@@ -111,5 +125,34 @@ public class ConsoleAccount {
                 continue;
             }   
         }
+    }
+    
+    //login holder
+    public void loginHolder() throws ParseException {
+        System.out.println("\n========= Holder Login =========");
+
+        System.out.println("Enter your CPF (11 digits): ");
+        String cpf = sc.nextLine();
+
+        loggedHolder = holderService.findByCpf(cpf);
+        System.out.println("Login successful. Welcome, " + loggedHolder.getName());
+    } 
+    
+    //Create account
+    public void createAccount(){
+        System.out.println("\n========= Create a New Account =========");
+
+        System.out.println("Hello, " + loggedHolder.getName() + "! Let's create your account.");
+
+        System.out.println("Write a new password for your account: ");
+        var password = sc.nextLine();
+
+        System.out.println("Enter the initial balance for your account: ");
+        var initialBalance = sc.nextDouble();
+
+        sc.nextLine(); //Limpa o buffer
+
+        var newAccount = accountService.createAccount(loggedHolder, password, initialBalance);
+        System.out.println("Account created successfully. Your account number is: " + newAccount.getNumber());  
     }
 }
