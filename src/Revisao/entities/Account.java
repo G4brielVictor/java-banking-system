@@ -38,8 +38,11 @@ public class Account {
         return balance;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
     public List<Transaction> getTransactions() {
         return transactions;
     }
-
 }
