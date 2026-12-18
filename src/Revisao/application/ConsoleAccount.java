@@ -52,7 +52,30 @@ public class ConsoleAccount {
     
     //Menu do cliente
     public Boolean showHolderMenu() {
+        System.out.println("\n===== Holder Menu =====");
         
+        System.out.println("1. Create a new account\n");
+        System.out.println("2. Login an account\n");
+        System.out.println("0. Logout\n");
+        
+        System.out.print("Enter your choice: ");
+        var choice = sc.nextInt();
+        sc.nextLine(); //Limpa o buffer
+        
+        switch(choice){
+            case 1:
+                createAccount();
+                break;
+            /*case 2:
+                loginAccount();
+                break;*/
+            case 0:
+                return false;
+            default:
+                System.out.println("Invalid choice. Please try again.");
+                break;
+        }
+        return true;
     }
 
     //Menu of login user
@@ -155,4 +178,23 @@ public class ConsoleAccount {
         var newAccount = accountService.createAccount(loggedHolder, password, initialBalance);
         System.out.println("Account created successfully. Your account number is: " + newAccount.getNumber());  
     }
+    
+    /*public void loginAccount(){
+        System.out.println("\n========= Account Login =========");
+        
+        System.out.println("Hello, " + loggedHolder.getName() + "! Let's login to your account."); 
+        
+        
+        System.out.println("Enter your account number: ");
+        var accountNumber = sc.nextInt();
+        
+        sc.nextLine(); //Limpa o buffer
+        
+        System.out.println("Enter your account password: ");
+        var password = sc.nextLine();
+        
+        accountService.findByNumber(accountNumber);
+        accountService.authenticateAccount(accountNumber, password);
+    } 
+    */
 }
