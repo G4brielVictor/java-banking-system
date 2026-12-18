@@ -30,6 +30,18 @@ public class AccountService {
         return newAccount;
     }
     
+    public Account authenticateAccount(Holder holder, Integer accountNumber, String password){
+        Account loginAccount = findByNumber(accountNumber);
+        
+        if(holder.getCpf().equals(loginAccount.getHolder().getCpf())){
+            if(loginAccount.getPassword().equals(password)){
+                return loginAccount;
+            }
+        }
+            
+        throw new InvalidPasswordException("Invalid Password or Holder.");
+    }
+
     public Account findByNumber(Integer number) {
         Account account = accountRepository.findByNumber(number);
         if(account == null){
