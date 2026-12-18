@@ -36,8 +36,6 @@ public class HolderService {
         return newHolder;
     }
 
-
-
     public Holder findByCpf(String cpf) throws ParseException {
         holderValidator.validateCpf(cpf);
 

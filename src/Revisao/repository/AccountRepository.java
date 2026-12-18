@@ -36,9 +36,19 @@ public class AccountRepository {
         for(Account acc : accounts) {
             if(acc.getNumber().equals(number)) {
                 return acc;
-            }
-            
+            }  
         } 
         return null;
+    } 
+
+    public List<Account> findByHolderCpf(String cpf){
+        List<Account> holderAccounts = new ArrayList<>();
+
+        for(Account acc : accounts) {
+            if(acc.getHolder().getCpf().equals(cpf)) {
+                holderAccounts.add(acc);
+            }
+        }        
+        return holderAccounts;
     } 
 }
