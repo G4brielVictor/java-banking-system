@@ -2,10 +2,13 @@ package Revisao.application;
 
 import Revisao.service.*;
 import Revisao.util.validation.HolderValidator;
+import Revisao.entities.Account;
 import Revisao.entities.Holder;
 
 import java.text.ParseException;
 import java.util.Scanner;
+
+import Revisao.exceptions.*;
 
 public class ConsoleAccount {
     private final Scanner sc;
@@ -64,11 +67,11 @@ public class ConsoleAccount {
         
         switch(choice){
             case 1:
-                createAccount();
+    
                 break;
-            /*case 2:
+            case 2:
                 loginAccount();
-                break;*/
+                break;
             case 0:
                 return false;
             default:
@@ -162,7 +165,7 @@ public class ConsoleAccount {
     } 
     
     //Create account
-    public void createAccount(){
+    public Account createAccount(){
         System.out.println("\n========= Create a New Account =========");
 
         System.out.println("Hello, " + loggedHolder.getName() + "! Let's create your account.");
@@ -177,24 +180,44 @@ public class ConsoleAccount {
 
         var newAccount = accountService.createAccount(loggedHolder, password, initialBalance);
         System.out.println("Account created successfully. Your account number is: " + newAccount.getNumber());  
+        return newAccount;
     }
     
-    /*public void loginAccount(){
+    public Account loginAccount(){
         System.out.println("\n========= Account Login =========");
-        
         System.out.println("Hello, " + loggedHolder.getName() + "! Let's login to your account."); 
-        
         
         System.out.println("Enter your account number: ");
         var accountNumber = sc.nextInt();
         
         sc.nextLine(); //Limpa o buffer
         
-        System.out.println("Enter your account password: ");
-        var password = sc.nextLine();
-        
-        accountService.findByNumber(accountNumber);
-        accountService.authenticateAccount(accountNumber, password);
-    } 
-    */
+        var attempts = 0;
+        while (attempts < 3) {
+            try {                
+                System.out.println("Enter your account password: ");
+                var password = sc.nextLine();
+                
+                accountService.findByNumber(accountNumber);
+                var loggedAccount = accountService.authenticateAccount(loggedHolder, accountNumber, password);
+                return loggedAccount;
+            }
+            
+            catch (InvalidPasswordException e) {
+                attempts++;
+                System.out.println("Invalid password. Please try again.");
+                if(attempts == 3){
+                    System.out.println("Too many failed attempts. Returning to the main menu.");
+                    break;
+                }
+            }
+                        
+            catch (RuntimeException e) {
+                System.out.println("Error: " + e.getMessage());
+                break;
+            }
+            
+        }
+        return null;
+    }
 }

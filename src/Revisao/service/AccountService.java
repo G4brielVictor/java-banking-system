@@ -33,14 +33,18 @@ public class AccountService {
     public Account authenticateAccount(Holder holder, Integer accountNumber, String password){
         Account loginAccount = findByNumber(accountNumber);
         
-        if(holder.getCpf().equals(loginAccount.getHolder().getCpf())){
-            if(loginAccount.getPassword().equals(password)){
-                return loginAccount;
-            }
+        if(!holder.getCpf().equals(loginAccount.getHolder().getCpf())){
+            throw new InvalidHolderDataException("Invalid Holder.");
         }
-            
-        throw new InvalidPasswordException("Invalid Password or Holder.");
+         
+        if(!loginAccount.getPassword().equals(password)){
+            throw new InvalidPasswordException("Invalid password.");
+        }
+        
+        return loginAccount;   
     }
+    
+    
 
     public Account findByNumber(Integer number) {
         Account account = accountRepository.findByNumber(number);
