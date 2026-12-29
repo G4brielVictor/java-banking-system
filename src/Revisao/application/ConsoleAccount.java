@@ -16,6 +16,7 @@ public class ConsoleAccount {
     private final AccountService accountService;
     private HolderValidator holderValidator;
     private Holder loggedHolder;
+    private Account loggedAccount;
 
     public ConsoleAccount(HolderService holderService, AccountService accountService, HolderValidator holderValidator) {
         this.holderService = holderService;
@@ -38,12 +39,14 @@ public class ConsoleAccount {
                     }
                 }
                 else {
-                    boolean running = showHolderMenu();
-                    if(!running){
+                    loggedAccount = showCreateAccount();
+                    if(loggedAccount == null){
                         loggedHolder = null;
-                        System.out.println("Logged out successfully.");
-                    
                     }
+                 }
+
+                 if(loggedHolder != null && loggedAccount != null){
+                    showMenuAccount();
                  }
             }
             catch (Exception e){
@@ -52,33 +55,48 @@ public class ConsoleAccount {
         }
 
     }
+
+    //Menu of account
+    public void showMenuAccount(){
+        System.out.println("===================================================");
+        System.out.println("************* Welcome, " + loggedHolder.getName() + " *************");
+        System.out.println("===================================================\n");
+
+        
+    }
     
-    //Menu do cliente
-    public Boolean showHolderMenu() {
-        System.out.println("\n===== Holder Menu =====");
+    //Menu of create account
+    public Account showCreateAccount() {
+        Account loggedAccount = null;
+        System.out.println("\n===== Menu Create Account =====");
         
         System.out.println("1. Create a new account\n");
         System.out.println("2. Login an account\n");
         System.out.println("0. Logout\n");
-        
-        System.out.print("Enter your choice: ");
-        var choice = sc.nextInt();
-        sc.nextLine(); //Limpa o buffer
-        
-        switch(choice){
-            case 1:
-    
-                break;
-            case 2:
-                loginAccount();
-                break;
-            case 0:
-                return false;
-            default:
-                System.out.println("Invalid choice. Please try again.");
-                break;
+
+        while (true) {
+            System.out.print("Enter your choice: ");
+            var choice = sc.nextInt();
+
+            sc.nextLine(); //Limpa o buffer
+
+            switch(choice){
+                case 1:
+                    createAccount();
+                    break;
+                case 2:
+                    loggedAccount = loginAccount();
+                    if(loggedAccount == null){
+                        break;
+                    }
+                    return loggedAccount;
+                case 0:
+                    return null;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+                    break;
+                }
         }
-        return true;
     }
 
     //Menu of login user
