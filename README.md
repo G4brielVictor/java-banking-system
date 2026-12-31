@@ -46,4 +46,4 @@ if ($LASTEXITCODE -eq 0) {
 3. Implementar movimentações e consultar o histórico da conta.
 4. Persistir titulares no MySQL com JDBC e acompanhar uma operação de cadastro ou consulta em uma API com Spring Boot e JPA.
 
-O [plano de estudo](PLANO.md) detalha as seções do curso, a revisão oral e a prática de Git. Cada correção ou funcionalidade é um exercício de branch, teste, commit e integração à `main`. O [Chiron](https://github.com/xDido/chiron) é uma ferramenta externa de apoio ao estudo.
+O plano de estudo (`PLANO.md`, mantido só no computador) detalha as seções do curso, a revisão oral e a prática de Git. Cada correção ou funcionalidade é um exercício de branch, teste, commit e integração à `main`. O [Chiron](https://github.com/xDido/chiron) é uma ferramenta externa de apoio ao estudo.
